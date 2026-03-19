@@ -9,7 +9,8 @@
   "scripts": {
     "start": "node ./src/cli.js",
     "test": "node --test",
-    "build:linux": "node ./scripts/build-linux.mjs"
+    "build:linux": "node ./scripts/build-linux.mjs",
+    "build:windows": "node ./scripts/build-windows.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.9",

@@ -59,6 +59,27 @@ Linux 单文件包首次启动时，如果当前不是 `root`，会尝试通过 
 codexmux
 ```
 
+## 打包
+
+Linux:
+
+```bash
+npm run build:linux
+```
+
+Windows:
+
+```bash
+npm run build:windows
+```
+
+当前会产出：
+
+- `dist/codexmux-linux-x64-v0.1.0`
+- `dist/codexmux-linux-x64-v0.1.0.tar.gz`
+- `dist/codexmux-win-x64-v0.1.0.exe`
+- `dist/codexmux-win-x64-v0.1.0.zip`
+
 ## 命令
 
 ```bash
