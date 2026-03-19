@@ -1,20 +1,22 @@
 # CodexMux CLI
 
-`codexmux-cli` 是一个独立于 GUI 工程的终端版 `Codex` 多账号、多实例管理工具。
+English | [简体中文](./README.zh-CN.md)
 
-当前目录已经有第一版可运行实现，核心能力包括：
+`codexmux-cli` is a terminal-first multi-account, multi-instance manager for OpenAI Codex.
 
-- 导入和导出现有 `CodexAccount[]` JSON
-- 在 `~/.codexmux` 下维护账号库和实例状态
-- 为每个实例创建独立 `CODEX_HOME`
-- 手动绑定和切换实例账号
-- 支持内置 OAuth 授权登录并直接落库
-- 刷新和展示 quota
-- 支持 5h / Weekly / Code Review 三项 quota 与 reset 时间查看
-- 按阈值自动切换到更高额度账号
-- 通过 `codexmux instances run --managed` 启动受管实例
+Core capabilities:
 
-## 工作目录
+- Import and export existing `CodexAccount[]` JSON
+- Maintain the account pool and instance state under `~/.codexmux`
+- Create an isolated `CODEX_HOME` for each instance
+- Bind and switch accounts per instance
+- Add accounts through built-in OAuth login
+- Refresh and display quota usage
+- Show 5h / Weekly / Code Review quota with reset time
+- Auto-switch to a better account when quota drops below a threshold
+- Launch managed instances with `codexmux instances run --managed`
+
+## Workspace
 
 Windows:
 
@@ -28,38 +30,38 @@ WSL:
 /mnt/c/Users/wjh/Projects/cockpit-tools-main/codexmux-cli
 ```
 
-## 本地账号数据
+## Local Account Data
 
-默认调试账号文件：
+Default local sample file:
 
 ```text
 /mnt/c/Users/wjh/Projects/cockpit-tools-main/codexmux-cli/local-data/codex_accounts_2026-03-18.json
 ```
 
-该目录仅用于本机开发调试，不应提交真实令牌数据。
+This directory is only for local development and should not be used to commit real tokens.
 
-## 使用
+## Usage
 
-安装依赖不是必须的，这个子项目当前只依赖 Node.js 内置模块。
+The project itself only depends on Node.js built-ins during development.
 
 ```bash
 cd /mnt/c/Users/wjh/Projects/cockpit-tools-main/codexmux-cli
 node src/cli.js help
 ```
 
-也可以直接把它当成可执行脚本：
+You can also run it directly as an executable script:
 
 ```bash
 ./src/cli.js help
 ```
 
-Linux 单文件包首次启动时，如果当前不是 `root`，会尝试通过 `sudo` 自动安装到 `/usr/local/bin/codexmux`；如果当前就是 `root`，则会直接安装。安装完成后，后续统一使用：
+On Linux, the packaged single-file binary will try to self-install into `/usr/local/bin/codexmux` on first launch. If the current user is not `root`, it will use `sudo`. After that, use:
 
 ```bash
 codexmux
 ```
 
-## 打包
+## Packaging
 
 Linux:
 
@@ -73,14 +75,14 @@ Windows:
 npm run build:windows
 ```
 
-当前会产出：
+Current artifacts:
 
 - `dist/codexmux-linux-x64-v0.1.0`
 - `dist/codexmux-linux-x64-v0.1.0.tar.gz`
 - `dist/codexmux-win-x64-v0.1.0.exe`
 - `dist/codexmux-win-x64-v0.1.0.zip`
 
-## 命令
+## Commands
 
 ```bash
 codexmux accounts import-json --file <path>
@@ -110,21 +112,21 @@ codexmux oauth cancel [login-id]
 codexmux install [--force]
 ```
 
-## 运行时目录
+## Runtime Layout
 
-默认运行时目录：
+Default runtime directory:
 
 ```text
 ~/.codexmux
 ```
 
-也可以通过环境变量覆盖：
+You can override it with an environment variable:
 
 ```bash
 CODEXMUX_HOME=/path/to/runtime node src/cli.js accounts list
 ```
 
-目录结构示例：
+Layout example:
 
 ```text
 ~/.codexmux/
@@ -140,7 +142,7 @@ CODEXMUX_HOME=/path/to/runtime node src/cli.js accounts list
         config.toml
 ```
 
-## 示例
+## Examples
 
 ```bash
 node src/cli.js accounts import-json \
@@ -154,10 +156,10 @@ node src/cli.js instances run demo-a --managed --refresh-seconds 60
 node src/cli.js oauth login
 ```
 
-## 验证
+## Verification
 
 ```bash
 npm test
 ```
 
-更完整的设计草案见 [docs/codexmux-cli-plan.md](/mnt/c/users/wjh/projects/cockpit-tools-main/codexmux-cli/docs/codexmux-cli-plan.md)。
+For more detailed design notes, see [docs/codexmux-cli-plan.md](/mnt/c/users/wjh/projects/cockpit-tools-main/codexmux-cli/docs/codexmux-cli-plan.md).
